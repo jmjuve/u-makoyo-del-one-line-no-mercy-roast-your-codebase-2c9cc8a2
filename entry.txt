@@ -1,0 +1,1 @@
+This repo's test suite is 90% mocks, so the only thing it has ever proven is that it can lie to itself and still pass.
