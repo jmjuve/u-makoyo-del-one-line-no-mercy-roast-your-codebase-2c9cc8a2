@@ -29,6 +29,10 @@ def build_entry() -> str:
 def validate(text: str) -> None:
     if not text or not text.strip():
         raise ValueError("entry must not be empty")
+    if text != text.strip():
+        raise ValueError("entry must not start or end with whitespace")
+    if "  " in text:
+        raise ValueError("entry must not contain a double space")
     if len(text) < 1 or len(text) > 180:
         raise ValueError(f"entry must be 1-180 chars, got {len(text)}")
     if "\n" in text.strip():
